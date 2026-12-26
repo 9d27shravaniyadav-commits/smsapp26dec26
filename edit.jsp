@@ -22,39 +22,20 @@
         <h1> Update Page </h1>
 
         <form method="POST">
-            <input type="number"
-                   name="rno"
-                   placeholder="Enter Roll Number"
-                   required
-                   min="1"
-                   value="<%=rno %>"
-                   readonly
-            />
+            <input type="number" name="rno" placeholder="Enter Roll Number"
+                   required min="1" value="<%=rno %>" readonly />
             <br/><br/>
 
-            <input type="text"
-                   name="name"
-                   placeholder="Enter Name"
-                   required
-                   value="<%=aname %>"
-            />
+            <input type="text" name="name" placeholder="Enter Name"
+                   required value="<%=aname %>" />
             <br/><br/>
 
-            <input type="number"
-                   name="marks"
-                   placeholder="Enter Marks"
-                   required
-                   min="0"
-                   max="100"
-                   style="width:400px;"
-                   value="<%=amarks %>"
-            />
+            <input type="number" name="marks" placeholder="Enter Marks"
+                   required min="0" max="100" style="width:400px;"
+                   value="<%=amarks %>" />
             <br/><br/>
 
-            <input type="submit"
-                   value="Update Student"
-                   name="btn"
-            />
+            <input type="submit" value="Update Student" name="btn" />
         </form>
 
         <%
@@ -69,12 +50,12 @@
                     DriverManager.registerDriver(new
                     com.mysql.cj.jdbc.Driver());
 
-                    String url = "jdbc:mysql://host.docker.internal:3306/sms26dec26";
-                    Connection con = DriverManager.getConnection(url, "root",
-                    "abc123");
+                    String url = "jdbc:mysql://sql12.freesqldatabase.com:3306/sql12843067";
+                    Connection con = DriverManager.getConnection(url, "sql12843067", "udIdrUimWv");
 
-                    String sql = "update student set name = ?, marks = ? where rno = ?";
+                    String sql = "update smsapp set name = ?, marks = ? where rno = ?";
                     PreparedStatement pst = con.prepareStatement(sql);
+
                     pst.setString(1, name);
                     pst.setInt(2, marks);
                     pst.setInt(3, rno);

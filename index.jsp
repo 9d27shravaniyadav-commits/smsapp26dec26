@@ -15,34 +15,16 @@
         <h1> Home Page </h1>
 
         <form method="POST">
-            <input type="number"
-                   name="rno"
-                   placeholder="Enter Roll Number"
-                   required
-                   min="1"
-            />
+            <input type="number" name="rno" placeholder="Enter Roll Number" required min="1" />
             <br/><br/>
 
-            <input type="text"
-                   name="name"
-                   placeholder="Enter Name"
-                   required
-            />
+            <input type="text" name="name" placeholder="Enter Name" required />
             <br/><br/>
 
-            <input type="number"
-                   name="marks"
-                   placeholder="Enter Marks"
-                   required
-                   min="0"
-                   max="100"
-                   style="width:400px;"
-            />
+            <input type="number" name="marks" placeholder="Enter Marks" required min="0" max="100" style="width:400px;" />
             <br/><br/>
 
-            <input type="submit"
-                   name="btn"
-            />
+            <input type="submit" name="btn" />
         </form>
 
         <%
@@ -57,12 +39,12 @@
                     DriverManager.registerDriver(new
                     com.mysql.cj.jdbc.Driver());
 
-                    String url = "jdbc:mysql://host.docker.internal:3306/sms26dec26";
-                    Connection con = DriverManager.getConnection(url, "root",
-                    "abc123");
+                    String url = "jdbc:mysql://sql12.freesqldatabase.com:3306/sql12843067";
+                    Connection con = DriverManager.getConnection(url, "sql12843067", "udIdrUimWv");
 
-                    String sql = "insert into student(rno, name, marks) values (?, ?, ?)";
+                    String sql = "insert into smsapp(rno, name, marks) values (?, ?, ?)";
                     PreparedStatement pst = con.prepareStatement(sql);
+
                     pst.setInt(1, rno);
                     pst.setString(2, name);
                     pst.setInt(3, marks);

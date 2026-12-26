@@ -23,12 +23,12 @@
                     DriverManager.registerDriver(new
                     com.mysql.cj.jdbc.Driver());
 
-                    String url = "jdbc:mysql://host.docker.internal:3306/sms26dec26";
-                    Connection con = DriverManager.getConnection(url, "root",
-                    "abc123");
+                    String url = "jdbc:mysql://sql12.freesqldatabase.com:3306/sql12843067";
+                    Connection con = DriverManager.getConnection(url, "sql12843067", "udIdrUimWv");
 
-                    String sql = "delete from student where rno=?";
+                    String sql = "delete from smsapp where rno=?";
                     PreparedStatement pst = con.prepareStatement(sql);
+
                     pst.setInt(1, rno);
                     pst.executeUpdate();
 
@@ -67,11 +67,10 @@
                         DriverManager.registerDriver(new
                         com.mysql.cj.jdbc.Driver());
 
-                        String url = "jdbc:mysql://host.docker.internal:3306/sms26dec26";
-                        Connection con = DriverManager.getConnection(url, "root",
-                        "abc123");
+                        String url = "jdbc:mysql://sql12.freesqldatabase.com:3306/sql12843067";
+                        Connection con = DriverManager.getConnection(url, "sql12843067", "udIdrUimWv");
 
-                        String sql = "select rno, name, marks from student";
+                        String sql = "select rno, name, marks from smsapp";
                         PreparedStatement pst = con.prepareStatement(sql);
                         ResultSet rs = pst.executeQuery();
 
